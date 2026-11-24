@@ -1,37 +1,36 @@
-# Build directories and CMake-generated files
+# Build and test output
 /build/
+/build-*/
 /cmake-build-*/
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-compile_commands.json
-
-# Compiled objects, libraries, and executables
+/CMakeUserPresets.json
+/CMakeCache.txt
+/CMakeFiles/
+/Testing/
+/compile_commands.json
 *.o
 *.obj
 *.a
 *.so
-*.so.*
-*.dylib
 *.dll
+*.dylib
 *.exe
-*.out
+/a.out
+/MiniOS
 
-# Compiler and coverage artifacts
-*.d
-*.gcda
-*.gcno
-*.gcov
-
-# Debugger and crash artifacts
-.gdb_history
-core
-core.*
-
-# Editor and temporary files
-.vscode/
-*.swp
-*.swo
-*~
+# Temporary files
 *.tmp
+*.swp
+*~
+*.log
+
+# Local credentials and environment mounts
+/.agents/
+/.aws/
+/.codex/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json

@@ -1,45 +1,33 @@
 # MiniOS
 
-MiniOS is an educational operating system simulator project. It is intended
-to help explore operating system concepts by implementing modules one at a
-time. At this starting point, it only builds and runs a small readiness
-message; no operating system functionality has been implemented yet.
+MiniOS is an educational operating system simulator for learning OS concepts and practicing C++ and Linux development. It runs as a user-space program. The initial executable prints a startup message.
 
-## Prerequisites
+## Technology stack
 
-- CMake 3.16 or newer
-- A C++17-compatible compiler, such as GCC
+C++17, CMake 3.21 or later, GNU Make, and CTest. The presets target Ubuntu and WSL2. GDB can be used for debugging.
 
-## Initial Structure
+## Project structure
 
-```text
-MiniOS/
-├── src/
-│   ├── main.cpp
-│   ├── process/
-│   ├── memory/
-│   ├── filesystem/
-│   └── scheduler/
-├── include/
-├── tests/
-├── docs/
-├── CMakeLists.txt
-├── .gitignore
-└── README.md
-```
+- `src/` contains the entry point and directories reserved for future simulator modules.
+- `include/` is reserved for shared headers.
+- `tests/` is reserved for automated tests.
+- `docs/` contains learning notes, planning, and progress records.
+- `scripts/` is reserved for project scripts.
 
-## Configure, Build, and Run
+## Build and run
 
-From the project root, run:
+From the project root, configure and build each preset, then run its executable.
 
 ```sh
-cmake -S . -B build
-cmake --build build
-./build/MiniOS
+cmake --preset debug
+cmake --build --preset debug
+./build/debug/MiniOS
+
+cmake --preset release
+cmake --build --preset release
+./build/release/MiniOS
 ```
 
-The program prints:
+Run `ctest --preset debug -N` or `ctest --preset release -N` to list registered tests. The initial scaffold registers zero tests.
 
-```text
-MiniOS development environment is ready!
-```
+See the [roadmap](docs/progress/roadmap.md) and [progress tracker](docs/progress/tracker.md).
