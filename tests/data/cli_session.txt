@@ -1,0 +1,14 @@
+help
+version
+process
+cpu
+memory
+paging
+thread
+deadlock
+fs
+disk
+linux
+cls
+unknown
+exit

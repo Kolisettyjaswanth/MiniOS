@@ -24,6 +24,8 @@
 *.log
 
 # Local credentials and environment mounts
+/docs/
+/AGENTS.md
 /.agents/
 /.aws/
 /.codex/
