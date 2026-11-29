@@ -1,6 +1,21 @@
 help
 version
-process
+process help
+process create P1 0 10 2
+process create P2 0 5 1
+process list
+process info 1
+process dispatch 1
+process context
+process block
+process wake 1
+process dispatch
+process preempt
+process terminate 2
+process queues
+process running
+process reset
+process list
 cpu
 memory
 paging

@@ -59,7 +59,6 @@ void testStartupHelpAndVersion()
 void testPlaceholdersAndPromptReturn()
 {
     const std::vector<std::pair<std::string, std::string>> cases{
-        {"process", "Process Management\nThis module will be implemented in Phase 2."},
         {"cpu", "CPU Scheduling\nThis module will be implemented in Phase 3."},
         {"memory", "Memory Management\nThis module will be implemented in Phase 4."},
         {"paging", "Paging and Page Replacement\nThis module will be implemented in Phase 5."},
@@ -88,6 +87,37 @@ void testPlaceholdersAndPromptReturn()
     expect(error.str().empty(), "module placeholders produce no errors");
 }
 
+void testProcessCommands()
+{
+    std::istringstream input(
+        "process create P1 0 10 2\n"
+        "process create P2 0 5 1\n"
+        "process dispatch 1\nprocess running\nprocess context\n"
+        "process block\nprocess wake 1\nprocess dispatch\nprocess preempt\n"
+        "process terminate 2\nprocess list\nprocess queues\n"
+        "process create Bad 0 18446744073709551616 1\n"
+        "process info nope\nprocess info 999\nprocess reset\nprocess list\nexit\n");
+    std::ostringstream output;
+    std::ostringstream error;
+    minios::cli::Shell shell(input, output, error);
+    expect(shell.run() == 0, "process command session exits successfully");
+    expect(contains(output.str(), "Created PID 1 (P1) in Ready state."),
+           "process command creates a process");
+    expect(contains(output.str(), "Dispatched PID 1; simulated context restored"),
+           "process dispatch reports context restoration");
+    expect(contains(output.str(), "PID 1 context saved; state is Waiting."),
+           "block saves the running simulated context");
+    expect(contains(output.str(), "PID: ") == false,
+           "no info output is produced for an invalid lookup");
+    expect(contains(output.str(), "Process table is empty."),
+           "reset empties persistent shell process state");
+    expect(contains(error.str(), "must be non-negative integers in range"),
+           "numeric overflow is reported gracefully");
+    expect(contains(error.str(), "PID must be a non-negative integer in range"),
+           "invalid PID text is reported gracefully");
+    expect(contains(error.str(), "unknown PID 999"), "unknown PID is reported gracefully");
+}
+
 void testErrorsAndRecovery()
 {
     std::istringstream input("\n \t\nUNKNOWN\nunknown\nprocess create\n42\n!@#\nVersion\nexit extra\nversion\nversion\nexit\n");
@@ -99,8 +129,8 @@ void testErrorsAndRecovery()
            "unknown command is reported in normalized form");
     expect(countOccurrences(error.str(), "'unknown' is not recognized") == 2,
            "repeated invalid commands each produce an error and continue");
-    expect(contains(error.str(), "command 'process' does not accept arguments."),
-           "unsupported command arguments are rejected");
+    expect(contains(error.str(), "usage: process create NAME ARRIVAL BURST PRIORITY"),
+           "missing process creation arguments are rejected with syntax guidance");
     expect(contains(error.str(), "'42' is not recognized as a MiniOS command."),
            "numeric input is treated as an unknown command");
     expect(contains(error.str(), "'!@#' is not recognized as a MiniOS command."),
@@ -183,6 +213,7 @@ int main()
 {
     testStartupHelpAndVersion();
     testPlaceholdersAndPromptReturn();
+    testProcessCommands();
     testErrorsAndRecovery();
     testClearScreenAndArguments();
     testEofAndStreamFailure();

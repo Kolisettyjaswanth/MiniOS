@@ -13,6 +13,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(minios_cli
     src/cli/CommandParser.cpp
     src/cli/Shell.cpp
+    src/process/ProcessManager.cpp
 )
 target_include_directories(minios_cli PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
@@ -36,16 +37,22 @@ if(BUILD_TESTING)
     add_executable(shell_tests tests/shell_tests.cpp)
     target_link_libraries(shell_tests PRIVATE minios_cli)
 
+    add_executable(process_manager_tests tests/process_manager_tests.cpp)
+    target_link_libraries(process_manager_tests PRIVATE minios_cli)
+
     if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
         target_compile_options(command_parser_tests PRIVATE -Wall -Wextra -Wpedantic)
         target_compile_options(shell_tests PRIVATE -Wall -Wextra -Wpedantic)
+        target_compile_options(process_manager_tests PRIVATE -Wall -Wextra -Wpedantic)
     elseif(MSVC)
         target_compile_options(command_parser_tests PRIVATE /W4)
         target_compile_options(shell_tests PRIVATE /W4)
+        target_compile_options(process_manager_tests PRIVATE /W4)
     endif()
 
     add_test(NAME command_parser_tests COMMAND command_parser_tests)
     add_test(NAME shell_tests COMMAND shell_tests)
+    add_test(NAME process_manager_tests COMMAND process_manager_tests)
     add_test(
         NAME cli_end_to_end
         COMMAND ${CMAKE_COMMAND}

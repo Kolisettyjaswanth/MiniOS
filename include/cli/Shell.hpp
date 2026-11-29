@@ -2,8 +2,10 @@
 #define MINIOS_CLI_SHELL_HPP
 
 #include "cli/CommandParser.hpp"
+#include "process/ProcessManager.hpp"
 
 #include <iosfwd>
+#include <vector>
 
 namespace minios::cli {
 
@@ -16,6 +18,8 @@ public:
 
 private:
     bool execute(const ParsedCommand& command);
+    bool executeProcess(const std::vector<std::string>& arguments);
+    void printProcessHelp();
     void printHelp();
     void printPrompt();
 
@@ -24,6 +28,7 @@ private:
     std::ostream& error_;
     bool terminalSupportsAnsi_;
     CommandParser parser_;
+    process::ProcessManager processManager_;
 };
 
 } // namespace minios::cli
